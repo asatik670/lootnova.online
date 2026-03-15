@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-card-bg: var(--card-bg);
+}
+
+:root {
+  --brand-primary: #16712c;
+  --brand-secondary: #0f4d1e;
+  --card-bg: #16712c;
+  --site-font: 'Inter', sans-serif;
+}
+
+body {
+  font-family: var(--site-font);
+  background-color: #f3f4f6;
+  color: #1f2937;
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(22, 113, 44, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(22, 113, 44, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(22, 113, 44, 0);
+  }
+}
+
+.btn-pulse {
+  animation: pulse-glow 2s infinite;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-pulse:hover {
+  transform: scale(1.05);
+}
+
+.fade-in-box {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in-box.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
